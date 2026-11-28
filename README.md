@@ -21,6 +21,7 @@ SLAM and navigation come from proven open-source stacks (SLAM Toolbox, Nav2).
 | Main computer | Raspberry Pi 4 Model B, 8 GB |
 | Lidar | Slamtec RPLIDAR C1 |
 | Power | 6× AA NiMH (Panasonic eneloop) |
+| Camera (optional extension) | Waveshare OV5640 5MP USB camera (UVC) |
 
 Full parts list with part numbers and prices: [docs/bom.md](docs/bom.md).
 Build log with photos: [docs/assembly.md](docs/assembly.md).
@@ -57,6 +58,19 @@ The ROS 2 interfaces `/cmd_vel`, `/odom`, `/scan` stay fixed, so one swap does n
 | 3 | Simple / ready-made odometry | Own odometry + unit tests |
 | 4 | PID from the example firmware | Own wheel-speed PID in firmware |
 | — | `sllidar_ros2`, SLAM Toolbox, Nav2 | stay as they are |
+
+### Optional extension — remote exploration with live video
+
+Not a numbered milestone; can be done any time after M2 (it reuses `/cmd_vel` from M1 and the map from M2).
+
+| | Done when |
+|---|---|
+| Live video | Front USB camera (UVC, MJPEG) published as a ROS 2 image topic and viewable in a browser on a phone |
+| Remote driving | Robot driven from a gamepad or a phone (web page / Foxglove) while watching the video and the live map |
+| Safe stop | Robot stops when commands stop arriving (Pi-side `/cmd_vel` timeout; the firmware watchdog from M4 adds a second layer) |
+
+Constraints: camera mounted at the front **below the lidar scan plane**; repeat the [D2](docs/decisions.md#d2-power)
+power check after adding it.
 
 ## Repository layout
 

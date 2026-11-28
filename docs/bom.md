@@ -14,6 +14,7 @@ TME prices are net (excl. VAT); Swiss shop prices include Swiss VAT.
 | 5 | RPLIDAR C1 laser ranging sensor (incl. CP2102 USB adapter and cable) | Slamtec C1 | Maker-Shop | [link](https://www.maker-shop.ch/rplidar-c1-laser-ranging-sensor) | 1 | CHF 79.90 |
 | 6 | eneloop AA 2000 mAh NiMH, 8-pack | Panasonic | digitec | [link](https://www.digitec.ch/en/s1/product/panasonic-eneloop-8-pcs-aa-2000-mah-batteries-5828759) | 2 | CHF 79 for 6 + 7 together |
 | 7 | eneloop 8-slot charger | Panasonic BQ-CC63 | digitec | [link](https://www.digitec.ch/en/s1/product/panasonic-eneloop-8-zellen-charger-bq-cc63-1-pcs-chargers-without-battery-battery-charger-8770383) | 1 | (see 6) |
+| 8 | OV5640 5MP USB camera (B), UVC, MJPEG, 68° FOV, autofocus, USB cable included — optional extension (live video), ordered 2026-11-28 | Waveshare 21635 | digitec (bastelgarage.ch) | [link](https://www.digitec.ch/en/s1/product/waveshare-ov5640-5mp-usb-camera-with-auto-focus-b-development-boards-kits-25046037) | 1 | CHF 46.90 |
 
 ## Already owned
 
@@ -34,7 +35,7 @@ TME prices are net (excl. VAT); Swiss shop prices include Swiss VAT.
 
 ## Total
 
-Approx. **CHF 295** including shipping (all shops).
+Approx. **CHF 295** including shipping (all shops), plus CHF 46.90 for the optional camera (#8).
 
 ## Documentation
 
