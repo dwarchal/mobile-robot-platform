@@ -41,4 +41,4 @@ Approx. **CHF 295** including shipping (all shops), plus CHF 46.90 for the optio
 
 - [Romi 32U4 Control Board User's Guide](https://www.pololu.com/docs/0J69)
 - [Romi Chassis User's Guide](https://www.pololu.com/docs/0J68)
-- [Pololu blog: Building a Raspberry Pi robot with the Romi chassis](https://www.pololu.com/blog/663)
+- [Pololu blog: Building a Raspberry Pi robot with the Romi chassis](https://www.pololu.com/blog/663/building-a-raspberry-pi-robot-with-the-romi-chassis)

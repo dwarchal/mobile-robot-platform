@@ -1,7 +1,12 @@
 # Assembly — build log
 
 Step-by-step build of the robot, with photos. Each stage: what was done, photos, problems and
-how they were solved, time spent. Reference: [Romi 32U4 User's Guide](https://www.pololu.com/docs/0J69),
+how they were solved, time spent.
+
+Main step-by-step guide: [Pololu blog: Building a Raspberry Pi robot with the Romi chassis](https://www.pololu.com/blog/663/building-a-raspberry-pi-robot-with-the-romi-chassis)
+(soldering and assembly order, encoder orientation, mounting the Pi). It was written for older Pi models;
+differences for the Pi 4 and the lidar on top are noted in the stages below.
+Reference: [Romi 32U4 User's Guide](https://www.pololu.com/docs/0J69),
 [Romi Chassis User's Guide](https://www.pololu.com/docs/0J68).
 
 Status: 🟢 all parts delivered (last: TME parcel, 2026-11-18) — assembly not started.
