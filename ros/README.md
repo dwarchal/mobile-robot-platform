@@ -25,9 +25,9 @@ Planned first run on the robot (needs the `RomiRPiSlave` firmware, Pi on the hea
 
 ```
 i2cdetect -y 1                      # expect 0x14 (20)
-podman run -d --rm --name bridge --net=host --device /dev/i2c-1 --group-add keep-groups \
+podman run -d --rm --name bridge --net=host --ipc=host --device /dev/i2c-1 --group-add keep-groups \
   --security-opt label=disable localhost/romi-ros ros2 run romi_bridge romi_bridge
-podman run -it --rm --net=host localhost/romi-ros ros2 run teleop_twist_keyboard teleop_twist_keyboard
+podman run -it --rm --net=host --ipc=host localhost/romi-ros ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```
 
 Known unknowns, to be settled on the robot: `motor_units_per_mps` (first estimate from the unloaded
@@ -42,3 +42,7 @@ This node is replaced step by step by C++ (see the root README, "M4 — replacem
   Open: does a lower bus speed or a different poll rate remove them? (measure before/after)
 - `/cmd_vel` 0.1 m/s for 2 s → odometry x = 0.168 m (nominal 0.2 m, wheels unloaded, not calibrated).
 - Bridge + lidar + motors together: `get_throttled=0x0`, ~50 °C, `/scan` 10.0 Hz, battery ~7.45 V at rest.
+
+Containers that talk to each other need `--net=host --ipc=host`: without a shared IPC namespace,
+DDS discovery works (nodes see each other) but the shared-memory data path does not, so messages
+silently never arrive (teleop in one container, bridge in another: wheels did not turn).
