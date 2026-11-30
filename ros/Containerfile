@@ -1,10 +1,12 @@
 FROM docker.io/library/ros:jazzy-ros-base
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git build-essential \
+    git build-essential python3-pip ros-jazzy-teleop-twist-keyboard \
  && rm -rf /var/lib/apt/lists/*
+RUN pip install --break-system-packages smbus2
 WORKDIR /ws
+COPY src/romi_bridge src/romi_bridge
 RUN git clone --depth 1 https://github.com/Slamtec/sllidar_ros2.git src/sllidar_ros2 \
  && . /opt/ros/jazzy/setup.sh \
- && colcon build --symlink-install --packages-select sllidar_ros2
+ && colcon build --symlink-install --packages-select sllidar_ros2 romi_bridge
 COPY entrypoint.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]

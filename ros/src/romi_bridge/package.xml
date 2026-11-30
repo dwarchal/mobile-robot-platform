@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>romi_bridge</name>
+  <version>0.0.1</version>
+  <description>Python bridge between ROS 2 and the Pololu Romi 32U4 I2C slave (M1, off-the-shelf stage)</description>
+  <maintainer email="noreply@example.com">maintainer</maintainer>
+  <license>MIT</license>
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

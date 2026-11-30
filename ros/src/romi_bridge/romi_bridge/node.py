@@ -1,0 +1,92 @@
+"""Off-the-shelf stage of the driver (M1): ROS 2 <-> Romi I2C slave, in Python.
+
+/cmd_vel -> motor power over I2C, encoders -> /odom. This node is deliberately simple and
+is replaced step by step by C++ (see README "M4 - replacement order").
+"""
+import math
+
+import rclpy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+from smbus2 import SMBus, i2c_msg
+
+from . import kinematics as kin
+from . import protocol as proto
+
+
+class RomiBridge(Node):
+    def __init__(self):
+        super().__init__("romi_bridge")
+        self.declare_parameter("i2c_bus", 1)
+        self.declare_parameter("rate_hz", 50.0)
+        self.declare_parameter("cmd_timeout_s", 0.5)
+        # Motor power units per m/s; first estimate from the unloaded AutoTest run
+        # (power 100 ~ 1400 counts/s ~ 0.21 m/s). To be calibrated on the floor.
+        self.declare_parameter("motor_units_per_mps", 467.0)
+        self.declare_parameter("track_width_m", kin.TRACK_WIDTH_M)
+
+        self.bus = SMBus(self.get_parameter("i2c_bus").value)
+        self.units = self.get_parameter("motor_units_per_mps").value
+        self.track = self.get_parameter("track_width_m").value
+        self.timeout = self.get_parameter("cmd_timeout_s").value
+
+        self.pose = kin.Pose()
+        self.last_enc = None
+        self.target = (0.0, 0.0)
+        self.last_cmd = self.get_clock().now()
+
+        self.create_subscription(Twist, "cmd_vel", self.on_cmd, 10)
+        self.odom_pub = self.create_publisher(Odometry, "odom", 10)
+        self.create_timer(1.0 / self.get_parameter("rate_hz").value, self.tick)
+
+    def on_cmd(self, msg: Twist):
+        self.target = kin.twist_to_wheels(msg.linear.x, msg.angular.z, self.track)
+        self.last_cmd = self.get_clock().now()
+
+    def read_status(self) -> proto.Status:
+        write = i2c_msg.write(proto.I2C_ADDRESS, [0])
+        read = i2c_msg.read(proto.I2C_ADDRESS, proto.SIZE)
+        self.bus.i2c_rdwr(write, read)
+        return proto.unpack(bytes(read))
+
+    def write_motors(self, left_mps: float, right_mps: float):
+        payload = proto.pack_motors(left_mps * self.units, right_mps * self.units)
+        self.bus.i2c_rdwr(i2c_msg.write(proto.I2C_ADDRESS, [proto.OFFSET_MOTORS, *payload]))
+
+    def tick(self):
+        age = (self.get_clock().now() - self.last_cmd).nanoseconds * 1e-9
+        left, right = self.target if age < self.timeout else (0.0, 0.0)  # watchdog
+        self.write_motors(left, right)
+
+        st = self.read_status()
+        if self.last_enc is not None:
+            dl = kin.counts_to_m(proto.encoder_delta(st.left_encoder, self.last_enc[0]))
+            dr = kin.counts_to_m(proto.encoder_delta(st.right_encoder, self.last_enc[1]))
+            self.pose = kin.integrate(self.pose, dl, dr, self.track)
+        self.last_enc = (st.left_encoder, st.right_encoder)
+
+        odom = Odometry()
+        odom.header.stamp = self.get_clock().now().to_msg()
+        odom.header.frame_id = "odom"
+        odom.child_frame_id = "base_link"
+        odom.pose.pose.position.x = self.pose.x
+        odom.pose.pose.position.y = self.pose.y
+        odom.pose.pose.orientation.z = math.sin(self.pose.theta / 2.0)
+        odom.pose.pose.orientation.w = math.cos(self.pose.theta / 2.0)
+        self.odom_pub.publish(odom)
+
+
+def main():
+    rclpy.init()
+    node = RomiBridge()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        try:
+            node.write_motors(0.0, 0.0)
+        except OSError:
+            pass
+        rclpy.shutdown()
