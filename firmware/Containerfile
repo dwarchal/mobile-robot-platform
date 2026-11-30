@@ -6,5 +6,5 @@ RUN arduino-cli config init \
  && arduino-cli config add board_manager.additional_urls https://files.pololu.com/arduino/package_pololu_index.json \
  && arduino-cli core update-index \
  && arduino-cli core install arduino:avr pololu-a-star:avr \
- && arduino-cli lib install Romi32U4
+ && arduino-cli lib install Romi32U4 PololuRPiSlave Servo
 WORKDIR /work
