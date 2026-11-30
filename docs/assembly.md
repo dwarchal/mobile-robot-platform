@@ -9,7 +9,7 @@ differences for the Pi 4 and the lidar on top get noted in the stages below as t
 Reference: [Romi 32U4 User's Guide](https://www.pololu.com/docs/0J69),
 [Romi Chassis User's Guide](https://www.pololu.com/docs/0J68).
 
-Status: 🟢 all parts delivered (last: TME parcel, 2026-11-18) — assembly not started.
+Status: 🟢 robot assembled 2026-11-28; first power-up 2026-11-30 (see below).
 
 ---
 
@@ -86,6 +86,29 @@ Top plate (~15×15 cm), RPLIDAR C1 mounted, USB to the Pi.
 ## 8. Complete robot
 
 Finished robot from several sides; weight and dimensions.
+
+---
+
+## First power-up (2026-11-30)
+
+Continuity check with a multimeter: no shorts. Firmware toolchain runs in a Podman container
+([firmware/](../firmware/README.md)); `Blink` flashed, then `AutoTest` with the wheels in the air
+(2 s per phase, motor power 100/300):
+
+| Phase | Left (counts) | Right (counts) | Battery |
+|---|---|---|---|
+| left forward | 2870 | 0 | 8170 mV |
+| right forward | 0 | 2727 | 8172 mV |
+| both forward | 2797 | 2700 | 8172 mV |
+| both back | −2787 | −2675 | 8168 mV |
+
+Findings:
+- Wheel assignment and directions are correct; both encoders count.
+- About 1400 counts/s, roughly 1 rev/s (the nominal ~1440 counts/rev still has to be confirmed by turning a wheel by hand).
+- Open loop, the left wheel is about 3.5% faster than the right — the "before" measurement for the PID replacement (M4 #4).
+- Battery 8.17 V (6× NiMH) under load.
+
+Raspberry Pi not yet mounted.
 
 ---
 

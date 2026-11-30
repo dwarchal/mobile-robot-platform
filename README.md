@@ -31,8 +31,8 @@ Build log with photos: [docs/assembly.md](docs/assembly.md).
 | Area | State |
 |---|---|
 | Hardware | 🟢 all parts delivered (2026-11-18) |
-| Assembly | ⚪ not started |
-| Software | ⚪ not started |
+| Assembly | 🟢 assembled (2026-11-28); first power-up 2026-11-30 — board, motors, encoders and battery work |
+| Software | 🟡 firmware toolchain in `firmware/` (Podman); Raspberry Pi setup next |
 
 ## Milestones
 
