@@ -12,7 +12,7 @@ podman run -d --rm --name lidar --net=host --device /dev/ttyUSB0 \
 
 Verified (2026-11-30): RPLIDAR C1 health OK, `/scan` at 10.0 Hz (Standard mode, 5 kHz sample rate, 16 m max range).
 
-## `romi_bridge` (M1, off-the-shelf stage — not yet run on hardware)
+## `romi_bridge` (M1, off-the-shelf stage)
 
 Python node: `/cmd_vel` → motor power over I²C, encoders → `/odom`, with a 0.5 s command watchdog.
 Protocol and kinematics are plain Python modules with unit tests (no ROS, no hardware):
@@ -33,3 +33,12 @@ podman run -it --rm --net=host localhost/romi-ros ros2 run teleop_twist_keyboard
 Known unknowns, to be settled on the robot: `motor_units_per_mps` (first estimate from the unloaded
 AutoTest run), the real track width, counts per revolution (nominal 1440), wheel diameter.
 This node is replaced step by step by C++ (see the root README, "M4 — replacement order").
+
+### First hardware run (2026-12-01, wheels in the air)
+
+- I²C at the default 100 kHz works, but the Pi's controller returns occasional `EIO`/`ETIMEDOUT`
+  (known clock-stretching weakness): 2/300 polls at 50 Hz read-only, 10/2479 cycles (0.4 %) during a run
+  with the lidar and motors running. The node counts the errors and skips the cycle instead of crashing.
+  Open: does a lower bus speed or a different poll rate remove them? (measure before/after)
+- `/cmd_vel` 0.1 m/s for 2 s → odometry x = 0.168 m (nominal 0.2 m, wheels unloaded, not calibrated).
+- Bridge + lidar + motors together: `get_throttled=0x0`, ~50 °C, `/scan` 10.0 Hz, battery ~7.45 V at rest.

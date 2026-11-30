@@ -35,6 +35,8 @@ class RomiBridge(Node):
         self.last_enc = None
         self.target = (0.0, 0.0)
         self.last_cmd = self.get_clock().now()
+        self.i2c_errors = 0
+        self.ticks = 0
 
         self.create_subscription(Twist, "cmd_vel", self.on_cmd, 10)
         self.odom_pub = self.create_publisher(Odometry, "odom", 10)
@@ -55,6 +57,16 @@ class RomiBridge(Node):
         self.bus.i2c_rdwr(i2c_msg.write(proto.I2C_ADDRESS, [proto.OFFSET_MOTORS, *payload]))
 
     def tick(self):
+        self.ticks += 1
+        try:
+            self.cycle()
+        except OSError as e:
+            # The Pi's I2C controller occasionally returns EIO (clock stretching); skip the cycle.
+            self.i2c_errors += 1
+            if self.i2c_errors in (1, 10) or self.i2c_errors % 100 == 0:
+                self.get_logger().warn(f"I2C error {e}; {self.i2c_errors} in {self.ticks} cycles")
+
+    def cycle(self):
         age = (self.get_clock().now() - self.last_cmd).nanoseconds * 1e-9
         left, right = self.target if age < self.timeout else (0.0, 0.0)  # watchdog
         self.write_motors(left, right)
