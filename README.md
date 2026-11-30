@@ -32,7 +32,7 @@ Build log with photos: [docs/assembly.md](docs/assembly.md).
 |---|---|
 | Hardware | 🟢 all parts delivered (2026-11-18) |
 | Assembly | 🟢 assembled (2026-11-28); first power-up 2026-11-30 — board, motors, encoders and battery work |
-| Software | 🟡 firmware toolchain in `firmware/` (Podman); Raspberry Pi setup next |
+| Software | 🟡 firmware toolchain (Podman); Pi runs Ubuntu 24.04; lidar publishes `/scan` at 10 Hz (`ros/`); next: Pololu I²C slave + teleop (M1) |
 
 ## Milestones
 

@@ -1,0 +1,10 @@
+FROM docker.io/library/ros:jazzy-ros-base
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git build-essential \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /ws
+RUN git clone --depth 1 https://github.com/Slamtec/sllidar_ros2.git src/sllidar_ros2 \
+ && . /opt/ros/jazzy/setup.sh \
+ && colcon build --symlink-install --packages-select sllidar_ros2
+COPY entrypoint.sh /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]

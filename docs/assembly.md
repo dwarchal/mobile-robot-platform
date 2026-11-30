@@ -108,7 +108,13 @@ Findings:
 - Open loop, the left wheel is about 3.5% faster than the right — the "before" measurement for the PID replacement (M4 #4).
 - Battery 8.17 V (6× NiMH) under load.
 
-Raspberry Pi not yet mounted.
+### Raspberry Pi and lidar (2026-11-30)
+
+Pi 4 (8 GB) with Ubuntu Server 24.04 mounted on the control board and powered from the robot's battery
+through the board (no separate USB supply). After several minutes: `get_throttled=0x0`, ~40 °C idle.
+`i2cdetect -y 1` shows one device at 0x6B (the board's IMU), so the Pi's I²C bus reaches the board.
+The RPLIDAR C1 appears as a CP2102N USB serial adapter; `sllidar_ros2` in a container
+([ros/](../ros/README.md)) reports health OK and publishes `/scan` at 10 Hz, still without throttling.
 
 ---
 
