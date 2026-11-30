@@ -34,7 +34,7 @@ Known unknowns, to be settled on the robot: `motor_units_per_mps` (first estimat
 AutoTest run), the real track width, counts per revolution (nominal 1440), wheel diameter.
 This node is replaced step by step by C++ (see the root README, "M4 — replacement order").
 
-### First hardware run (2026-12-01, wheels in the air)
+### First hardware run (2026-11-30, wheels in the air)
 
 - I²C at the default 100 kHz works, but the Pi's controller returns occasional `EIO`/`ETIMEDOUT`
   (known clock-stretching weakness): 2/300 polls at 50 Hz read-only, 10/2479 cycles (0.4 %) during a run
