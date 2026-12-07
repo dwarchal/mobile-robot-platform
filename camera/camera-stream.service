@@ -1,0 +1,11 @@
+[Unit]
+Description=uStreamer for the USB camera (local only, started on demand)
+StopWhenUnneeded=yes
+
+[Service]
+# If the camera is not plugged in, the page shows "no signal" until it appears.
+ExecStart=/usr/bin/ustreamer --device=/dev/v4l/by-id/usb-USB_USB-video-index0 --format=MJPEG --resolution=1280x720 --desired-fps=30 --host=127.0.0.1 --port=8081
+# Let viewers in once there is a picture; give up waiting after ~5 s (no camera) and show "no signal".
+ExecStartPost=/bin/sh -c 'for i in $$(seq 50); do curl -s http://127.0.0.1:8081/state | grep -q "\\"online\\": true" && exit 0; sleep 0.1; done; exit 0'
+DynamicUser=yes
+SupplementaryGroups=video

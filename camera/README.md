@@ -1,21 +1,22 @@
 # Camera preview
 
-Quick browser preview of the USB camera (UVC, MJPEG) with [µStreamer](https://github.com/pikvm/ustreamer),
-installed on the Pi's host system. It starts by itself when the camera is plugged in (or present at boot)
-and stops when it is unplugged. Not a ROS 2 image topic yet.
+Browser preview of the USB camera (UVC, MJPEG) with [µStreamer](https://github.com/pikvm/ustreamer),
+installed on the Pi's host system. Not a ROS 2 image topic yet.
+
+The camera works **only while someone is watching**: the camera module gets hot while capturing.
+systemd listens on port 8080, starts the streamer on the first connection and stops it 30 s after
+the last viewer leaves.
 
 Install (on the Pi, from this directory):
 
 ```sh
-sudo apt-get update && sudo apt-get install -y --no-install-recommends ustreamer
-sudo cp 'camera-preview@.service' /etc/systemd/system/
-sudo cp 99-camera-preview.rules /etc/udev/rules.d/
-sudo systemctl daemon-reload && sudo udevadm control --reload
-sudo udevadm trigger --subsystem-match=video4linux --action=add
+sudo apt-get update && sudo apt-get install -y --no-install-recommends ustreamer curl
+sudo cp camera-preview.socket camera-preview.service camera-stream.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now camera-preview.socket
 ```
 
 View: `http://<pi-hostname-or-ip>:8080/stream`
 
 There is **no password**: anyone on the same network can watch. Use on a trusted network only.
-While the preview runs it holds the camera; stop it (`sudo systemctl stop 'camera-preview@video0'`)
-before another program opens the device.
+While someone is watching, the streamer holds the camera. To switch the preview off:
+`sudo systemctl disable --now camera-preview.socket && sudo systemctl stop camera-preview camera-stream`.

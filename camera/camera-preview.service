@@ -1,0 +1,8 @@
+[Unit]
+Description=Forward preview connections to the camera streamer
+Requires=camera-stream.service
+After=camera-stream.service
+
+[Service]
+# Exits after 30 s without viewers; camera-stream.service then stops too (StopWhenUnneeded).
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=30s 127.0.0.1:8081
