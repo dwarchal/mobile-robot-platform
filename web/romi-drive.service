@@ -1,0 +1,14 @@
+# User service: starts the phone teleop when the Pi boots. Expects these files in ~/web.
+[Unit]
+Description=Phone teleop (motor bridge + web page)
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=%h/web/drive.sh
+ExecStop=%h/web/drive.sh stop
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

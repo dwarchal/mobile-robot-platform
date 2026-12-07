@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Romi drive</title>
+<style>
+  body { margin:0; min-height:100dvh; display:flex; flex-direction:column; align-items:center;
+         justify-content:space-evenly; gap:12px; background:#111; color:#eee;
+         font:16px system-ui, sans-serif; user-select:none; -webkit-user-select:none; }
+  #cam { width:100%; max-height:40dvh; object-fit:contain; }
+  #cam:not([src]) { display:none; }
+  #pad { position:relative; width:min(75vw, 45dvh); aspect-ratio:1; border-radius:50%;
+         background:#2a2a2a; touch-action:none; }
+  #knob { position:absolute; left:50%; top:50%; width:30%; aspect-ratio:1; border-radius:50%;
+          background:#e33; transform:translate(-50%,-50%); pointer-events:none; }
+  button { font:inherit; padding:14px 28px; border:0; border-radius:10px; background:#444; color:#fff; }
+  #stop { background:#c00; font-weight:bold; }
+  input { width:60vw; max-width:300px; vertical-align:middle; }
+  #link.bad { color:#f66; }
+</style>
+</head>
+<body>
+<div id="link">connecting…</div>
+<img id="cam" alt="camera">
+<div id="pad"><div id="knob"></div></div>
+<label>speed <input id="speed" type="range" min="0.05" max="0.3" step="0.05" value="0.15">
+  <span id="speedval"></span></label>
+<div><button id="stop">STOP</button> <button id="camera">Camera</button></div>
+<script>
+const $ = id => document.getElementById(id);
+const pad = $('pad'), knob = $('knob'), speed = $('speed'), link = $('link');
+let x = 0, y = 0, finger = null, zeros = 1, busy = false;
+
+function place() {
+  knob.style.left = 50 + x * 35 + '%';
+  knob.style.top = 50 + y * 35 + '%';
+}
+function move(e) {
+  const r = pad.getBoundingClientRect();
+  x = (e.clientX - r.left) / r.width * 2 - 1;
+  y = (e.clientY - r.top) / r.height * 2 - 1;
+  const len = Math.hypot(x, y);
+  if (len > 1) { x /= len; y /= len; }
+  place();
+}
+function release() {
+  finger = null; x = y = 0; zeros = 3; place();
+  send();
+}
+pad.onpointerdown = e => {
+  if (finger !== null) return;
+  finger = e.pointerId; pad.setPointerCapture(finger); move(e); send();
+};
+pad.onpointermove = e => { if (e.pointerId === finger) move(e); };
+pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture =
+  e => { if (e.pointerId === finger) release(); };
+$('stop').onpointerdown = release;
+
+async function send() {
+  // One request at a time, so commands cannot overtake each other.
+  if (busy || (finger === null && zeros === 0)) return;
+  busy = true;
+  const dead = v => Math.abs(v) < 0.12 ? 0 : v;   // easier to drive straight or spin
+  const cmd = { v: -dead(y) * speed.value, w: -dead(x) * speed.value * 12 };
+  const wasZero = finger === null;
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 400);
+  try {
+    const res = await fetch('/cmd', { method: 'POST', signal: abort.signal,
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cmd) });
+    if (!res.ok) throw new Error(res.status);
+    if (wasZero && zeros > 0) zeros--;
+    link.textContent = 'connected'; link.className = '';
+  } catch {
+    link.textContent = 'NO CONNECTION'; link.className = 'bad';
+  }
+  clearTimeout(timer);
+  busy = false;
+}
+setInterval(send, 100);
+
+const showSpeed = () => $('speedval').textContent = (+speed.value).toFixed(2) + ' m/s';
+speed.oninput = showSpeed; showSpeed();
+
+// The camera heats up while streaming: off by default and off when the page is hidden.
+$('camera').onclick = () => {
+  const cam = $('cam');
+  if (cam.hasAttribute('src')) cam.removeAttribute('src');
+  else cam.src = `http://${location.hostname}:8080/stream`;
+};
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { release(); $('cam').removeAttribute('src'); }
+});
+window.addEventListener('blur', release);
+</script>
+</body>
+</html>

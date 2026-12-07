@@ -32,7 +32,7 @@ Build log with photos: [docs/assembly.md](docs/assembly.md).
 |---|---|
 | Hardware | 🟢 all parts delivered (2026-11-18) |
 | Assembly | 🟢 assembled (2026-11-28/29); first power-up 2026-11-30 — board, motors, encoders and battery work |
-| Software | 🟡 firmware toolchain (Podman); Pi runs Ubuntu 24.04; lidar publishes `/scan` at 10 Hz; M1 reached 2026-11-30: wheels respond to keyboard teleop through `/cmd_vel` (`ros/`, `firmware/`); floor check 2026-12-07: odometry agrees with measurements; next: M2 (SLAM) |
+| Software | 🟡 firmware toolchain (Podman); Pi runs Ubuntu 24.04; lidar publishes `/scan` at 10 Hz; M1 reached 2026-11-30: wheels respond to keyboard teleop through `/cmd_vel` (`ros/`, `firmware/`); floor check 2026-12-07: odometry agrees with measurements; driving from a phone browser ([`web/`](web)); next: M2 (SLAM) |
 
 ## Milestones
 
