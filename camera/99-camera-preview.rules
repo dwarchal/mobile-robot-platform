@@ -1,0 +1,2 @@
+# Start the browser preview whenever the Waveshare OV5640 USB camera appears (index 0 = video capture node).
+ACTION!="remove", SUBSYSTEM=="video4linux", ATTR{index}=="0", ATTRS{idVendor}=="1bcf", ATTRS{idProduct}=="c001", TAG+="systemd", ENV{SYSTEMD_WANTS}+="camera-preview@%k.service"
