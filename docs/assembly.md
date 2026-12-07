@@ -9,7 +9,7 @@ differences for the Pi 4 and the lidar on top get noted in the stages below as t
 Reference: [Romi 32U4 User's Guide](https://www.pololu.com/docs/0J69),
 [Romi Chassis User's Guide](https://www.pololu.com/docs/0J68).
 
-Status: 🟢 robot assembled 2026-11-28; first power-up 2026-11-30 (see below).
+Status: 🟢 robot assembled 2026-11-28/29; first power-up 2026-11-30 (see below).
 
 ---
 
@@ -51,15 +51,32 @@ encoder pair kit (two encoder boards, magnetic discs, headers) and the D36V28F5 
 |---|---|---|---|
 | ![Chassis kit, regulator and encoders in their bags](photos/2026-11-18-tme-delivered.jpg) | ![Romi chassis kit unboxed](photos/2026-11-18-chassis-unboxed.jpg) | ![Encoder pair kit unboxed](photos/2026-11-18-encoders-unboxed.jpg) | ![5 V step-down regulator with headers](photos/2026-11-18-regulator-unboxed.jpg) |
 
+**2026-12-01 — camera** (BOM #8, optional extension): Waveshare OV5640 5MP USB camera (B) with its
+USB cable. Not mounted yet.
+
+| Front, with cable (tape measure in cm) | Back |
+|---|---|
+| ![USB camera board and cable, front side](photos/2026-12-01-camera-front.jpg) | ![USB camera board and cable, back side](photos/2026-12-01-camera-back.jpg) |
+
 ## 1. Soldering the 32U4 control board
 
 Female 1×6 headers for the encoders, buzzer.
 
-<!-- photos: board before, joints close-up, board after -->
+**2026-11-29** — joints of the 1×6 headers, seen from the bottom of the board.
+
+| | |
+|---|---|
+| ![Row of six solder joints with flux residue](photos/2026-11-29-solder-joints-1.jpg) | ![Row of six solder joints](photos/2026-11-29-solder-joints-2.jpg) |
 
 ## 2. Encoders on the motors
 
 Encoder boards on the back of the motors, magnetic discs on the shafts.
+
+**2026-11-28**
+
+| Encoder board with header, and the discs | Motor with encoder plugged into the control board |
+|---|---|
+| ![Encoder board with right-angle header next to two discs](photos/2026-11-28-encoder-board-and-discs.jpg) | ![Motor with encoder board connected to the control board header](photos/2026-11-28-motor-encoder-on-board.jpg) |
 
 ## 3. Chassis and motors
 
@@ -68,6 +85,12 @@ Motors, wheels and ball caster on the Romi chassis.
 ## 4. Battery contacts and control board
 
 Battery contacts soldered, 32U4 board mounted on the chassis.
+
+**2026-11-29**
+
+| Control board and motors on the chassis | Battery compartment from below |
+|---|---|
+| ![Romi 32U4 board with both motors on the red chassis](photos/2026-11-29-board-on-chassis.jpg) | ![Underside of the chassis with the battery contacts](photos/2026-11-29-battery-compartment.jpg) |
 
 ## 5. First power-on and motor test
 
@@ -78,6 +101,13 @@ Batteries in, Pololu example firmware, both wheels and encoders checked.
 ## 6. Raspberry Pi on the board
 
 Pi mounted on standoffs, connected through the Pi header (power: see [D2](decisions.md#d2-power)).
+The Pi sits upside down on the control board.
+
+**2026-11-29**
+
+| | |
+|---|---|
+| ![Raspberry Pi 4 mounted upside down on the control board](photos/2026-11-29-pi-mounted.jpg) | ![The mounted Pi seen from the back of the robot](photos/2026-11-29-pi-mounted-rear.jpg) |
 
 ## 7. Top plate and lidar
 
