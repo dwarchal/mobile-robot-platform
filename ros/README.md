@@ -47,6 +47,20 @@ This node is replaced step by step by C++ (see the root README, "M4 — replacem
 - `/cmd_vel` 0.1 m/s for 2 s → odometry x = 0.168 m (nominal 0.2 m, wheels unloaded, not calibrated).
 - Bridge + lidar + motors together: `get_throttled=0x0`, ~50 °C, `/scan` 10.0 Hz, battery ~7.45 V at rest.
 
+### I²C read: repeated start vs two transactions (2026-12-07, one run each)
+
+While driving from the phone the wheels sometimes jumped with an unchanged command. The node read the
+status with a repeated start; Pololu's Pi code avoids that and pauses 100 µs after every write.
+Robot standing, zero motor power, 3000 cycles at 50 Hz per method:
+
+| method | I²C errors | reads with wrong data, no error | time per cycle |
+|---|---|---|---|
+| write + read with repeated start (before) | 12 | 11 | 5.8 ms |
+| two transactions, 100 µs pause (now) | 5 | 0 | 6.2 ms |
+| Pololu's byte-by-byte read | 1 | 0 | 14.6 ms |
+
+Errors still happen. That the wrong data caused the jumps is likely, not proven: confirm by driving.
+
 ### Floor run, straight line (2026-12-07, one run)
 
 `/cmd_vel` 0.15 m/s for 9.5 s (plus up to 0.5 s watchdog), open loop:

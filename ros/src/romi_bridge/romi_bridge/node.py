@@ -4,6 +4,7 @@
 is replaced step by step by C++ (see README "M4 - replacement order").
 """
 import math
+import time
 
 import rclpy
 from geometry_msgs.msg import Twist
@@ -14,6 +15,10 @@ from smbus2 import SMBus, i2c_msg
 
 from . import kinematics as kin
 from . import protocol as proto
+
+# The AVR's I2C slave cannot handle a transfer that follows a write too quickly. Pololu's own
+# Pi code (pololu-rpi-slave-arduino-library, pi/a_star.py) waits 100 us after every write.
+I2C_PAUSE_S = 0.0001
 
 
 class RomiBridge(Node):
@@ -50,12 +55,15 @@ class RomiBridge(Node):
     def read_status(self) -> proto.Status:
         write = i2c_msg.write(proto.I2C_ADDRESS, [0])
         read = i2c_msg.read(proto.I2C_ADDRESS, proto.SIZE)
-        self.bus.i2c_rdwr(write, read)
+        self.bus.i2c_rdwr(write)  # two transactions, not one with a repeated start
+        time.sleep(I2C_PAUSE_S)
+        self.bus.i2c_rdwr(read)
         return proto.unpack(bytes(read))
 
     def write_motors(self, left_mps: float, right_mps: float):
         payload = proto.pack_motors(left_mps * self.units, right_mps * self.units)
         self.bus.i2c_rdwr(i2c_msg.write(proto.I2C_ADDRESS, [proto.OFFSET_MOTORS, *payload]))
+        time.sleep(I2C_PAUSE_S)
 
     def tick(self):
         self.ticks += 1
