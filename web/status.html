@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romi status</title>
+<style>
+  body { margin:0 auto; max-width:420px; padding:16px; background:#111; color:#eee; font:18px system-ui, sans-serif; }
+  dl { display:grid; grid-template-columns:1fr auto; margin:0; }
+  dt, dd { margin:0; padding:12px 0; border-bottom:1px solid #333; }
+  dd { text-align:right; font-variant-numeric:tabular-nums; }
+  .warn { color:#fb3; } .bad { color:#f66; }
+  a { color:#8bf; }
+</style>
+</head>
+<body>
+<p id="link">connecting…</p>
+<dl>
+  <dt>Battery</dt><dd id="battery">–</dd>
+  <dt>State</dt><dd id="moving">–</dd>
+  <dt>Speed</dt><dd id="speed">–</dd>
+  <dt>Turning</dt><dd id="turn">–</dd>
+  <dt>Distance since start</dt><dd id="distance">–</dd>
+  <dt>Pi temperature</dt><dd id="temp">–</dd>
+  <dt>Pi uptime</dt><dd id="uptime">–</dd>
+  <dt>I²C errors</dt><dd id="errors">–</dd>
+</dl>
+<p><a href="/">drive</a></p>
+<script>
+const $ = id => document.getElementById(id);
+function show(id, value, format, cls = '') {
+  $(id).textContent = value == null ? 'no data' : format(value);
+  $(id).className = value == null ? 'bad' : cls;
+}
+async function poll() {
+  try {
+    const s = await (await fetch('/status.json', { signal: AbortSignal.timeout(2000) })).json();
+    // 6 x NiMH: 7.2 V nominal; below about 1.1 V per cell it is time to charge.
+    const v = s.battery_v;
+    show('battery', v, v => v.toFixed(2) + ' V', v < 6.3 ? 'bad' : v < 6.8 ? 'warn' : '');
+    show('moving', s.moving, m => m ? 'moving' : 'standing');
+    show('speed', s.speed, v => v.toFixed(2) + ' m/s');
+    show('turn', s.turn_rate, w => (w * 180 / Math.PI).toFixed(0) + ' °/s');
+    show('distance', s.distance_m, d => d.toFixed(2) + ' m');
+    show('temp', s.pi_temp_c, t => t.toFixed(0) + ' °C', s.pi_temp_c > 75 ? 'warn' : '');
+    show('uptime', s.uptime_s, u => Math.floor(u / 3600) + ' h ' + Math.floor(u % 3600 / 60) + ' min');
+    show('errors', s.i2c_errors, n => n);
+    $('link').textContent = 'connected'; $('link').className = '';
+  } catch {
+    $('link').textContent = 'NO CONNECTION (values below are old)'; $('link').className = 'bad';
+  }
+  setTimeout(poll, 1000);
+}
+poll();
+</script>
+</body>
+</html>

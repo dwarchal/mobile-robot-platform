@@ -41,6 +41,12 @@ class HttpTest(unittest.TestCase):
             self.post("text/plain")
         self.assertEqual(self.got, [])
 
+    def test_status(self):
+        body = urllib.request.urlopen(self.url + "/status.json", timeout=2).read()
+        self.assertIn(b"uptime_s", body)
+        page = urllib.request.urlopen(self.url + "/status", timeout=2).read()
+        self.assertIn(b"Romi status", page)
+
     def test_page(self):
         self.assertIn(b"Romi drive", urllib.request.urlopen(self.url + "/", timeout=2).read())
 

@@ -3,6 +3,9 @@
 Drive the robot from a phone browser: joystick, STOP, speed limit and an optional camera view
 (needs [`../camera`](../camera)). `server.py` publishes `/cmd_vel`; `romi_bridge` does the rest.
 
+A second page, `/status`, shows battery voltage, whether the robot moves, speed, distance, Pi temperature
+and uptime, and the I²C error count.
+
 On the Pi, with the `romi-ros` image built (see [`../ros`](../ros)), from this directory:
 
 ```sh
@@ -43,4 +46,4 @@ has no watchdog of its own: if the bridge process dies while driving, use the po
 
 There is **no password**: anyone on the same network can drive. Use on a trusted network only.
 
-Tests (no ROS, no hardware): `python3 -B test_server.py`
+Tests (no ROS, no hardware): `python3 -B test_server.py` and `python3 -B test_telemetry.py`

@@ -1,6 +1,6 @@
 """Off-the-shelf stage of the driver (M1): ROS 2 <-> Romi I2C slave, in Python.
 
-/cmd_vel -> motor power over I2C, encoders -> /odom. This node is deliberately simple and
+/cmd_vel -> motor power over I2C, encoders -> /odom, plus /battery and /i2c_errors at 1 Hz. This node is deliberately simple and
 is replaced step by step by C++ (see README "M4 - replacement order").
 """
 import math
@@ -11,7 +11,9 @@ from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from sensor_msgs.msg import BatteryState
 from smbus2 import SMBus, i2c_msg
+from std_msgs.msg import UInt32
 
 from . import kinematics as kin
 from . import protocol as proto
@@ -43,10 +45,14 @@ class RomiBridge(Node):
         self.last_cmd = self.get_clock().now()
         self.i2c_errors = 0
         self.ticks = 0
+        self.battery_mv = None
 
         self.create_subscription(Twist, "cmd_vel", self.on_cmd, 10)
         self.odom_pub = self.create_publisher(Odometry, "odom", 10)
+        self.battery_pub = self.create_publisher(BatteryState, "battery", 10)
+        self.errors_pub = self.create_publisher(UInt32, "i2c_errors", 10)
         self.create_timer(1.0 / self.get_parameter("rate_hz").value, self.tick)
+        self.create_timer(1.0, self.report)
 
     def on_cmd(self, msg: Twist):
         self.target = kin.twist_to_wheels(msg.linear.x, msg.angular.z, self.track)
@@ -65,6 +71,12 @@ class RomiBridge(Node):
         self.bus.i2c_rdwr(i2c_msg.write(proto.I2C_ADDRESS, [proto.OFFSET_MOTORS, *payload]))
         time.sleep(I2C_PAUSE_S)
 
+    def report(self):
+        self.errors_pub.publish(UInt32(data=self.i2c_errors))
+        if self.battery_mv is not None:
+            self.battery_pub.publish(BatteryState(voltage=self.battery_mv / 1000.0))
+            self.battery_mv = None  # publish again only after a new successful read
+
     def tick(self):
         self.ticks += 1
         try:
@@ -81,6 +93,7 @@ class RomiBridge(Node):
         self.write_motors(left, right)
 
         st = self.read_status()
+        self.battery_mv = st.battery_mv
         if self.last_enc is not None:
             dl = kin.counts_to_m(proto.encoder_delta(st.left_encoder, self.last_enc[0]))
             dr = kin.counts_to_m(proto.encoder_delta(st.right_encoder, self.last_enc[1]))
