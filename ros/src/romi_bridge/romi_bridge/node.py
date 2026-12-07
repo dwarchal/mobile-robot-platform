@@ -8,6 +8,7 @@ import math
 import rclpy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from smbus2 import SMBus, i2c_msg
 
@@ -94,11 +95,14 @@ def main():
     node = RomiBridge()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):  # SIGINT / SIGTERM
         pass
+    except Exception:
+        if rclpy.ok():  # during shutdown an in-flight publish may fail; that is expected
+            raise
     finally:
         try:
             node.write_motors(0.0, 0.0)
         except OSError:
             pass
-        rclpy.shutdown()
+        rclpy.try_shutdown()
