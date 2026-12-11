@@ -23,7 +23,8 @@ TME prices are net (excl. VAT); Swiss shop prices include Swiss VAT.
 | Raspberry Pi 4 Model B, 8 GB | main computer |
 | microSD card | OS |
 | Micro-USB cable | flashing the 32U4 board |
-| M2 / M2.5 standoffs | mounting the Pi |
+| M2 standoff set (Nainine) | top plate to the chassis (2.3 mm chassis holes) |
+| M2.5 standoff set (same thread as the 4× M2.5 11 mm standoffs shipped with the Romi 32U4) | Pi on the control board; lidar to the top plate |
 | Soldering iron, wires, multimeter | assembly |
 
 ## Still to get
