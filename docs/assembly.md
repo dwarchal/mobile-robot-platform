@@ -113,6 +113,15 @@ The Pi sits upside down on the control board.
 
 Top plate (~15×15 cm), RPLIDAR C1 mounted, USB to the Pi.
 
+Drilling template: [romi-scale-top-down.pdf](reference/romi-scale-top-down.pdf) — Pololu's actual-size top view
+of the Romi chassis with all general-purpose mounting holes and slots (chassis Ø 163 mm).
+Print at **100 % / actual size** (not "fit to page"), check one dimension with a ruler, lay it on the plate
+and center-punch the holes. Part of the chassis holes is covered by the 32U4 board; its hole positions are in the
+[32U4 dimension diagram and drill guide](https://www.pololu.com/docs/0J69/3.11).
+Exact dimensions: [DXF](https://www.pololu.com/file/0J1199/romi-chassis.dxf), 3D model:
+[STEP](https://www.pololu.com/file/0J1298/romi-chassis-kit.step).
+Camera goes at the front, **below the lidar scan plane** (under the plate).
+
 ## 8. Complete robot
 
 Finished robot from several sides; weight and dimensions.
