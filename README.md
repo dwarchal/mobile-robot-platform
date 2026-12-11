@@ -21,7 +21,7 @@ SLAM and navigation come from proven open-source stacks (SLAM Toolbox, Nav2).
 | Main computer | Raspberry Pi 4 Model B, 8 GB |
 | Lidar | Slamtec RPLIDAR C1 |
 | Power | 6× AA NiMH (Panasonic eneloop) |
-| Camera (optional extension) | Waveshare OV5640 5MP USB camera (UVC) |
+| Camera (optional extension) | Logitech C920s Pro USB webcam (UVC, 1080p30, 78° FOV, 1/4"-20 tripod thread) |
 
 Full parts list with part numbers and prices: [docs/bom.md](docs/bom.md).
 Build log with photos: [docs/assembly.md](docs/assembly.md).

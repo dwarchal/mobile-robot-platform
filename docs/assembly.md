@@ -52,7 +52,8 @@ encoder pair kit (two encoder boards, magnetic discs, headers) and the D36V28F5 
 | ![Chassis kit, regulator and encoders in their bags](photos/2026-11-18-tme-delivered.jpg) | ![Romi chassis kit unboxed](photos/2026-11-18-chassis-unboxed.jpg) | ![Encoder pair kit unboxed](photos/2026-11-18-encoders-unboxed.jpg) | ![5 V step-down regulator with headers](photos/2026-11-18-regulator-unboxed.jpg) |
 
 **2026-12-01 — camera** (BOM #8, optional extension): Waveshare OV5640 5MP USB camera (B) with its
-USB cable. Not mounted yet.
+USB cable. Not mounted yet. **Returned (2026-12)** and replaced by a Logitech C920s (BOM #8), which has a
+1/4"-20 tripod thread for mounting on the top plate.
 
 | Front, with cable (tape measure in cm) | Back |
 |---|---|
