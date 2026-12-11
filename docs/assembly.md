@@ -122,6 +122,12 @@ Exact dimensions: [DXF](https://www.pololu.com/file/0J1199/romi-chassis.dxf), 3D
 [STEP](https://www.pololu.com/file/0J1298/romi-chassis-kit.step).
 Camera goes at the front, **below the lidar scan plane** (under the plate).
 
+Cut template for the top plate: [romi-top-plate-template.pdf](reference/romi-top-plate-template.pdf) — the chassis
+in light grey, the T-shaped acrylic outline in black (wide part 106 × 34 mm with corners on 3.2 mm hole centres,
+narrow part 57.4 × ~95 mm), and the six 2.3 mm holes for the standoffs to the chassis. A4 landscape with a 100 mm
+check bar. Printing note: Xreader on Linux Mint printed every version at 96 % whatever the settings;
+printing the same PDF from Chrome's viewer gave the correct 100 mm.
+
 ## 8. Complete robot
 
 Finished robot from several sides; weight and dimensions.
