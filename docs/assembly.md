@@ -125,8 +125,12 @@ Camera goes at the front, **below the lidar scan plane** (under the plate).
 
 Cut template for the top plate: [romi-top-plate-template.pdf](reference/romi-top-plate-template.pdf) — the chassis
 in light grey, the T-shaped acrylic outline in black (wide part 106 × 34 mm with corners on 3.2 mm hole centres,
-narrow part 57.4 × ~95 mm), and the six 2.3 mm holes for the standoffs to the chassis. A4 landscape with a 100 mm
-check bar. Printing note: Xreader on Linux Mint printed every version at 96 % whatever the settings;
+narrow part 57.4 × ~95 mm), and the six 2.3 mm holes for the standoffs to the chassis. In red, the holes to drill
+for the parts on the plate, each with a centre-punch cross: lidar 4× Ø 2.7 mm (M2.5) on a 43 × 43 mm square centred
+on the chassis centre (wheel axle midpoint), lidar body outline dashed; camera Ø 6.5 mm for the 1/4"-20 screw into
+the C920s clip, on the centreline 12 mm behind the front edge (wide part = front). The 43 mm spacing comes from
+third-party C1 mounts, not from the Slamtec drawing: check it on the lidar with a caliper before drilling.
+A4 landscape with a 100 mm check bar. Printing note: Xreader on Linux Mint printed every version at 96 % whatever the settings;
 printing the same PDF from Chrome's viewer gave the correct 100 mm.
 
 ## 8. Complete robot
